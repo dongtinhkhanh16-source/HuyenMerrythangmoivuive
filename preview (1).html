@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8/3 for Huyền Merry</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top, #2b0a12, #000);
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* CHỮ Ở GIỮA */
+.center-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(32px, 8vw, 60px);
+    font-weight: bold;
+    color: #ffb6c1;
+    text-align: center;
+    text-shadow:
+        0 0 10px #ff4d6d,
+        0 0 30px #ff1a4b,
+        0 0 60px #ff1a4b;
+    z-index: 10;
+    padding: 0 12px;
+}
+
+/* HOA – TIM – CỎ */
+.floating {
+    position: absolute;
+    animation: float linear infinite;
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.flower { color: #ff4d6d; }
+.clover { color: #4caf50; }
+.heart  { color: #ff6fae; }
+
+@keyframes float {
+    from {
+        transform: translateY(110vh) rotate(0deg);
+    }
+    to {
+        transform: translateY(-15vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="typing" class="center-text"></div>
+
+<!-- NHẠC NỀN -->
+<audio id="bgm" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c7c8d40ed0.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// ===== CHỮ HIỆN RA TỪ TỪ =====
+const text = "Tháng mới nhiều năng lượng nha Huyền Merry";
+let index = 0;
+const typingEl = document.getElementById("typing");
+
+function typeText() {
+    if (index < text.length) {
+        typingEl.innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeText, 120);
+    }
+}
+typeText();
+
+// ===== NHẠC NỀN (CHẠM MÀN HÌNH ĐỂ PHÁT – CHUẨN MOBILE) =====
+document.body.addEventListener("click", () => {
+    document.getElementById("bgm").play();
+}, { once: true });
+
+// ===== TẠO HIỆU ỨNG BAY =====
+function create(symbol, className, duration) {
+    const el = document.createElement("div");
+    el.className = `floating ${className}`;
+    el.innerHTML = symbol;
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = 18 + Math.random() * 26 + "px";
+    el.style.animationDuration = duration + "s";
+    el.style.animationDelay = Math.random() * 5 + "s";
+    document.body.appendChild(el);
+}
+
+setInterval(() => create("🌹", "flower", 12 + Math.random() * 8), 380);
+setInterval(() => create("🍀", "clover", 10 + Math.random() * 8), 650);
+setInterval(() => create("💗", "heart", 9 + Math.random() * 6), 520);
+</script>
+
+</body>
+</html>
